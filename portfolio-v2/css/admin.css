@@ -1,0 +1,103 @@
+/* =========================
+   ADMIN OVERRIDE LAYER
+   (bovenop style.css)
+========================= */
+
+/* =========================
+   ADMIN PAGE HEADER
+========================= */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* =========================
+   ADMIN CARD ENHANCEMENT
+========================= */
+
+.doc-card {
+    border-left: 4px solid #4caf7a;
+}
+
+/* admin highlight cards */
+.doc-card:hover {
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+/* =========================
+   DANGER ACTIONS (DELETE)
+========================= */
+
+.actions .delete {
+    color: #d10000;
+    transition: 0.2s;
+}
+
+.actions .delete:hover {
+    color: #ff0000;
+}
+
+/* =========================
+   ADMIN BUTTONS
+========================= */
+
+button {
+    background: #2f855a;
+}
+
+button:hover {
+    background: #276749;
+}
+
+/* =========================
+   ADMIN BADGE OVERRIDE
+========================= */
+
+.badge.admin {
+    background: #ffe5e5;
+    color: #b00020;
+    font-weight: bold;
+}
+
+/* =========================
+   MODAL SHARPENING
+========================= */
+
+.modal-content {
+    border: 1px solid #e5e5e5;
+}
+
+/* =========================
+   TABLE SUPPORT (LATER USE)
+========================= */
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.table th,
+.table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.table th {
+    background: #f7f7f7;
+    font-weight: bold;
+}
+
+/* =========================
+   ADMIN TOPBAR POLISH
+========================= */
+
+.topbar h1 {
+    font-weight: 700;
+}
