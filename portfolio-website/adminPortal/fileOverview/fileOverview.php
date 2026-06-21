@@ -35,7 +35,7 @@
             echo '
                 <div class="card">
                     <!-- Klikbare content voor PDF -->
-                    <a href="/NHL-Stenden-Portofolio/portfolio-website/files/' . $path . '" 
+                    <a href="/files/' . $path . '" 
                     target="_blank" class="card-content-link">
                         <h3>' . $title . '</h3>
                         <p>' . $description . '</p>
@@ -50,7 +50,7 @@
                         </form>
 
                         <!-- Download knop -->
-                        <a href="/NHL-Stenden-Portofolio/portfolio-website/files/' . $path . '" 
+                        <a href="/files/' . $path . '" 
                         class="download-button" download>⬇ Download</a>
 
                         <!-- Edit knop -->

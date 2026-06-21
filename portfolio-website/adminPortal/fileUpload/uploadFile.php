@@ -29,11 +29,11 @@
         $result = executeStatement($title, $description, $fileSize, $acceptedFileTypes, $year, $module);
 
         if ($result === true) {
-            header("location: /NHL-Stenden-Portofolio/portfolio-website/adminPortal/");
+            header("location: /adminPortal/");
             exit;
         } else {
             echo "Upload mislukt.";
-            echo '<a href="/NHL-Stenden-Portofolio/portfolio-website/adminPortal/">Ga terug naar admin portal</a>';
+            echo '<a href="/adminPortal/">Ga terug naar admin portal</a>';
         }
     }
 
@@ -59,34 +59,48 @@
         }
     }
 
-    function uploadFileLocal($fileSize, $acceptedFileTypes){
-        if($_FILES["uploadedFile"]["error"] == 0){
-            if($_FILES["uploadedFile"]["size"] < $fileSize){
+function uploadFileLocal($fileSize, $acceptedFileTypes){
+    global $errors;
 
-                $fileInfo = finfo_open(FILEINFO_MIME_TYPE);
-                $uploadedFileType = finfo_file($fileInfo, $_FILES["uploadedFile"]["tmp_name"]);
+    if($_FILES["uploadedFile"]["error"] == 0){
 
-                if(in_array($uploadedFileType, $acceptedFileTypes)){
-                    if(!file_exists("../../files/" . $_FILES["uploadedFile"]["name"])){
-                        if(move_uploaded_file($_FILES["uploadedFile"]["tmp_name"], "../../files/" . $_FILES["uploadedFile"]["name"])){
-                            return $_FILES["uploadedFile"]["name"];
-                        }else{
-                            $errors[] = 'Something went wrong while uploading.';
-                        }
+        if($_FILES["uploadedFile"]["size"] < $fileSize){
+
+            $fileInfo = finfo_open(FILEINFO_MIME_TYPE);
+            $uploadedFileType = finfo_file($fileInfo, $_FILES["uploadedFile"]["tmp_name"]);
+
+            if(in_array($uploadedFileType, $acceptedFileTypes)){
+
+                if(!file_exists("../../files/" . $_FILES["uploadedFile"]["name"])){
+
+                    if(move_uploaded_file($_FILES["uploadedFile"]["tmp_name"], "../../files/" . $_FILES["uploadedFile"]["name"])){
+                        return $_FILES["uploadedFile"]["name"];
                     }else{
-                        $filename = $_FILES["uploadedFile"]["name"] ?? 'het bestand';
-                        $errors[] = htmlspecialchars($filename) . 'bestaat al.';
+                        $errors[] = 'Something went wrong while uploading.';
+                        return false;
                     }
+
                 }else{
-                    $errors[] = 'Invalid file type. Must be gif, jpg or jpeg.';
+                    $filename = $_FILES["uploadedFile"]["name"] ?? 'het bestand';
+                    $errors[] = htmlspecialchars($filename) . ' bestaat al.';
+                    return false;
                 }
+
             }else{
-                $errors[] = 'Invalid file size. Must be less than ". $fileSize/1024/1024 ."Mb.';
+                $errors[] = 'Invalid file type.';
+                return false;
             }
+
         }else{
-            $errors[] = 'Je hebt pech. Hij dut nie.';
+            $errors[] = 'File is te groot.';
+            return false;
         }
+
+    }else{
+        $errors[] = 'Upload error.';
+        return false;
     }
+}
 
     function prepareStatement(){
         require_once("../../dbconnection/dbconnection.php");

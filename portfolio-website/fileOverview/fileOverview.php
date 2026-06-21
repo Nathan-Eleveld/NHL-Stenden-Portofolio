@@ -1,5 +1,5 @@
 <?php
-    require_once __DIR__ . '/auth/auth.php';
+    require_once(__DIR__ . '/../auth/auth.php'); 
 
     function prepareStatement(){
         require_once("./dbconnection/dbconnection.php");
@@ -31,7 +31,7 @@
             echo '
                 <div class="card">
                     <!-- Klikbare content voor PDF -->
-                    <a href="/NHL-Stenden-Portofolio/portfolio-website/files/' . $path . '" 
+                    <a href="/files/' . $path . '" 
                     target="_blank" class="card-content-link">
                         <h3>' . $title . '</h3>
                         <p>' . $description . '</p>
@@ -41,7 +41,7 @@
                     <div class="card-buttons-grid">
 
                         <!-- Download knop -->
-                        <a href="/NHL-Stenden-Portofolio/portfolio-website/files/' . $path . '" 
+                        <a href="/files/' . $path . '" 
                         class="download-button" download>⬇ Download</a>
                     </div>
                 </div>
@@ -50,21 +50,11 @@
     }
 ?>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title class = "comp-title">Bestandsoverzicht</title>
-</head>
-<body>
-    <div class="top">
-        <h1>Bestandsoverzicht</h1>
-    </div>
-    <div class="content">
-        <?php
-            executeStatement();
-        ?>
-    </div>
-</body>
-</html>
+<div class="top">
+    <h1>Bestandsoverzicht</h1>
+</div>
+<div class="content">
+    <?php
+        executeStatement();
+    ?>
+</div>

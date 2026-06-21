@@ -35,7 +35,7 @@
                 </form>
             ';
         }else{
-            echo '<a href="login\login.php">Login</a>';
+            echo '<a href="login/login.php">Login</a>';
         }
     }
 
@@ -43,6 +43,7 @@
         $_SESSION = [];
         session_destroy();
         header("location: ../index.php");
+        exit;
     }
 
     function getMaincontent($pages, $page){
@@ -71,11 +72,13 @@
 </head>
 <body>
     <aside>
-        <img class="profilepic" src="../img\placeholder.png" alt="ProfielFoto">
+        <img class="profilepic" src="../img/placeholder.png" alt="ProfielFoto">
 
         <?php
-            echo "<h2>Welkom: " . $_SESSION["username"] . "</h2>";
-            echo "<h3>Rol: " . $_SESSION["role"] . "</h3>";
+            if(isset($_SESSION["username"])){
+                echo "<h2>Welkom: " . $_SESSION["username"] . "</h2>";
+                echo "<h3>Rol: " . $_SESSION["role"] . "</h3>";
+            }
             echo '<div class="sidebarline"></div>';
             date_default_timezone_set("Europe/Amsterdam");
             echo "<h4>" . date("d-m-Y") . "</h4>";

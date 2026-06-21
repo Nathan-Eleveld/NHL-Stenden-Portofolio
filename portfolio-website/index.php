@@ -1,17 +1,20 @@
 <?php
     session_start();
 
-    require_once __DIR__ . '/auth/auth.php';
+    ini_set('display_errors', 1);
+    error_reporting(E_ALL);
+
+    require_once(__DIR__ . '/auth/auth.php');
 
     $pages = [
-        'fileOverview' => 'fileOverview/fileOverview.php'
+        'fileoverview' => __DIR__ . '/fileOverview/fileOverview.php'
     ];
 
     $cssFiles = [
-        'fileOverview' => 'fileOverview/css/style.css'
+        'fileoverview' => '/fileOverview/css/style.css'
     ];
 
-    $page = $_GET['page'] ?? 'fileOverview';
+    $page = strtolower($_GET['page'] ?? 'fileOverview');
 
     function showLogButtons(){
         if(isset($_SESSION["username"])){
@@ -33,9 +36,13 @@
 
     function getMaincontent($pages, $page){
         if(array_key_exists($page, $pages)){
-            include $pages[$page];
+            if(file_exists($pages[$page])){
+                include $pages[$page];
+            } else {
+                echo "Error: File '{$pages[$page]}' not found.";
+            }
         }else{
-            include 'fileOverview/fileOverview.php';
+            include __DIR__ . '/fileOverview/fileOverview.php';
         }
     }
 ?>
@@ -56,7 +63,7 @@
 </head>
 <body>
     <aside>
-        <img class="profilepic" src="./img/NHLStendenlogo.png" alt="ProfielFoto">
+        <img class="profilepic" src="/img/NHLStendenLogo.png" alt="ProfielFoto">
 
         <?php
             echo "<h2>Welkom: " . $_SESSION["username"] . "</h2>";
