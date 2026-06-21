@@ -59,8 +59,6 @@ $documents = $stmt->fetchAll();
                 <option value="">All</option>
                 <option value="1" <?= $semester=="1"?"selected":"" ?>>1</option>
                 <option value="2" <?= $semester=="2"?"selected":"" ?>>2</option>
-                <option value="3" <?= $semester=="3"?"selected":"" ?>>3</option>
-                <option value="4" <?= $semester=="4"?"selected":"" ?>>4</option>
             </select>
 
             <label>Periode</label>

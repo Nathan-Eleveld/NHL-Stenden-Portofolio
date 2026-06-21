@@ -59,8 +59,6 @@ $config = require __DIR__ . "/../config/config.php";
                 <option value="">All semesters</option>
                 <option value="1" <?= $semester=="1"?"selected":"" ?>>Semester 1</option>
                 <option value="2" <?= $semester=="2"?"selected":"" ?>>Semester 2</option>
-                <option value="3" <?= $semester=="3"?"selected":"" ?>>Semester 3</option>
-                <option value="4" <?= $semester=="4"?"selected":"" ?>>Semester 4</option>
             </select>
 
             <select name="period">

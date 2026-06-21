@@ -14,7 +14,7 @@ $config = require __DIR__ . "/../config/config.php";
 
     <?php if (!empty($_SESSION["role"]) && $_SESSION["role"] === "admin"): ?>
         <a href="<?= $config['base_url'] ?>/admin/index.php">Admin Dashboard</a>
-        <a href="<?= $config['base_url'] ?>/admin/documents.php">Documents</a>
+        <a href="<?= $config['base_url'] ?>/admin/documents.php">Documents admin view</a>
         <a href="<?= $config['base_url'] ?>/admin/users.php">Users</a>
         <a href="<?= $config['base_url'] ?>/admin/categories.php">Categories</a>
     <?php endif; ?>
