@@ -95,18 +95,42 @@ $documents = $stmt->fetchAll();
 
                 <div class="doc-card">
 
-                    <h3><?= htmlspecialchars($doc["title"]) ?></h3>
+                    <!-- TITEL = VIEW -->
+                    <a class="doc-title"
+                       href="../uploads/<?= urlencode($doc["stored_file_name"]) ?>"
+                       target="_blank">
 
-                    <p><?= htmlspecialchars($doc["description"]) ?></p>
+                        <h3>
+                            <?= htmlspecialchars($doc["title"]) ?>
+                        </h3>
+
+                    </a>
+
+                    <p>
+                        <?= htmlspecialchars($doc["description"]) ?>
+                    </p>
 
                     <div class="meta">
                         Semester <?= $doc["semester"] ?> •
                         Periode <?= $doc["period"] ?>
                     </div>
 
-                    <a href="../uploads/<?= urlencode($doc["stored_file_name"]) ?>" target="_blank">
-                        Bekijk bestand
-                    </a>
+                    <!-- ACTIONS -->
+                    <div class="actions">
+
+                        <!-- VIEW -->
+                        <a href="../uploads/<?= urlencode($doc["stored_file_name"]) ?>"
+                           target="_blank">
+                            👁 View
+                        </a>
+
+                        <!-- DOWNLOAD -->
+                        <a href="../uploads/<?= urlencode($doc["stored_file_name"]) ?>"
+                           download>
+                            ⬇ Download
+                        </a>
+
+                    </div>
 
                 </div>
 
